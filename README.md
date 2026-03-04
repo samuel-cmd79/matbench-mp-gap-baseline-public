@@ -94,4 +94,4 @@ matbench_mp_gap_baseline/
 
 - XGBoost was tuned with early stopping (200 rounds patience, η=0.03, max_depth=6, best iteration ~8000 rounds on fold 1).
 - RF used default scikit-learn parameters with `n_estimators=100`.
-**v1 release:** a reproducible baseline + screening workflow. Further iterations will refine generalization and analysis.
+- v1 release:** a reproducible baseline + screening workflow. Further iterations will refine generalization and analysis.
