@@ -21,7 +21,7 @@ Predict the DFT-computed band gap (eV) of inorganic materials from composition-b
 | Random Forest | **0.3281** | 0.5973 | 7.41 |
 | XGBoost (tuned) | 0.3470 | **0.5897** | 7.63 |
 
-> Scores from MatBench official benchmark evaluation. Lower is better for all metrics.  
+> Metrics are computed by Matbench from the recorded 5-fold task splits(lower is better).
 > OOF scatter plots below are generated from out-of-fold predictions during 5-fold cross-validation.
 
 ![RF Parity Plot](outputs/oof_pred_vs_true_rf.png)
@@ -96,4 +96,4 @@ matbench_mp_gap_baseline/
 
 - XGBoost was tuned with early stopping (200 rounds patience, η=0.03, max_depth=6, best iteration ~8000 rounds on fold 1).
 - RF used default scikit-learn parameters with `n_estimators=100`.
-- v1 release:a reproducible baseline + screening workflow. Further iterations will refine generalization and analysis.
+- v1 release: a reproducible baseline + screening workflow. Further iterations will refine generalization and analysis.
