@@ -23,6 +23,10 @@ Predict the DFT-computed band gap (eV) of inorganic materials from composition-b
 
 > OOF metrics computed across all 5 folds. Lower is better for all metrics.
 
+![RF Parity Plot](outputs/oof_pred_vs_true_rf.png)
+![XGB Parity Plot](outputs/oof_pred_vs_true_xgb.png)
+![XGB MAE Curve Fold 1](outputs/xgb_mae_curve_fold_1.png)
+
 ### Key observations from OOF scatter plots
 
 - **RF** achieves lower MAE overall, but shows a characteristic "shrinkage" pattern — predictions cluster toward the mean, systematically **underestimating high band gap** materials (true > 7 eV).
@@ -52,10 +56,26 @@ Materials predicted by **both models** to have a band gap in the range **0.5–3
 
 ---
 
+## How to Reproduce
+
+1. Clone this repository:
+   git clone https://github.com/samuel-cmd79/matbench-mp-gap-baseline-public.git
+
+2. Create conda environment:
+   conda env create -f environment.yml
+   conda activate matbench3.9
+
+3. Launch notebook:
+   jupyter notebook matbench_mp_gap_baseline.ipynb
+   Then open and run the main notebook in order.
+
+Note: MatBench will automatically download the mp_gap dataset on first run.
+
+---
 ## Repository Structure
 
 ```
-mp_gap_baseline/
+matbench_mp_gap_baseline/
 ├── README.md
 ├── notebooks/          # Training and evaluation code
 ├── outputs/
@@ -74,4 +94,4 @@ mp_gap_baseline/
 
 - XGBoost was tuned with early stopping (200 rounds patience, η=0.03, max_depth=6, best iteration ~8000 rounds on fold 1).
 - RF used default scikit-learn parameters with `n_estimators=100`.
-- This project was completed as an independent baseline study in preparation for graduate research in computational materials science.
+**v1 release:** a reproducible baseline + screening workflow. Further iterations will refine generalization and analysis.
