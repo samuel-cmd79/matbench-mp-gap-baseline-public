@@ -1,0 +1,14 @@
+name: matbench3.9
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9
+  - numpy
+  - scikit-learn
+  - matplotlib
+  - pandas
+  - ipykernel
+  - pip
+  - pip:
+      - xgboost==2.1.4
+      - matbench==0.6.0
